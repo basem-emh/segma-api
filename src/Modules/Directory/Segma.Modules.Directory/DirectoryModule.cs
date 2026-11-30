@@ -12,7 +12,7 @@ public static class DirectoryModule
     public static IServiceCollection AddDirectoryModule(this IServiceCollection services, IConfiguration config)
     {
         services.AddDbContext<DirectoryDbContext>((sp, o) => o
-            .UseNpgsql(config.GetConnectionString("Segma"), npg => npg.MigrationsHistoryTable("__ef_migrations", DirectoryDbContext.Schema))
+            .UseSqlServer(config.GetConnectionString("Segma"), sql => sql.MigrationsHistoryTable("__ef_migrations", DirectoryDbContext.Schema))
             .UseSnakeCaseNamingConvention()
             .AddInterceptors(sp.GetRequiredService<AuditInterceptor>()));
         services.AddScoped<IPeopleDirectory, PeopleDirectory>();

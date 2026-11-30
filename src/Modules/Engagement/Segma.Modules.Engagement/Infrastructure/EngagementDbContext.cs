@@ -28,15 +28,16 @@ internal sealed class EngagementDbContext(DbContextOptions<EngagementDbContext> 
             e.Property(x => x.Specialization).HasMaxLength(200);
             e.Property(x => x.JobTitle).HasMaxLength(150);
             e.Property(x => x.StudyYear).HasMaxLength(10);
+            // SQL Server has no array type: stored as a comma-separated list of enum names.
             e.Property(x => x.Interests)
                 .HasConversion(
-                    v => v.Select(i => i.ToString()).ToArray(),
-                    v => v.Select(s => Enum.Parse<CompanyInterest>(s)).ToList(),
+                    v => string.Join(',', v.Select(i => i.ToString())),
+                    v => v.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(s => Enum.Parse<CompanyInterest>(s)).ToList(),
                     new ValueComparer<List<CompanyInterest>>(
                         (a, b) => a!.SequenceEqual(b!),
                         v => v.Aggregate(0, (h, i) => HashCode.Combine(h, i)),
                         v => v.ToList()))
-                .HasColumnType("text[]");
+                .HasMaxLength(400);
             e.Property(x => x.Locale).HasMaxLength(8);
             e.Property(x => x.Source).HasMaxLength(100);
             e.Property(x => x.ConfirmationTokenHash).HasMaxLength(32);
@@ -64,7 +65,7 @@ internal sealed class EngagementDbContext(DbContextOptions<EngagementDbContext> 
             e.ToTable("outbox_messages");
             e.HasKey(x => x.Id);
             e.Property(x => x.Type).HasMaxLength(100).IsRequired();
-            e.Property(x => x.Payload).HasColumnType("jsonb").IsRequired();
+            e.Property(x => x.Payload).IsRequired(); // JSON text, nvarchar(max)
             e.Property(x => x.LastError).HasMaxLength(1000);
             e.HasIndex(x => x.OccurredAt).HasFilter("processed_at IS NULL");
         });

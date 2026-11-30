@@ -11,15 +11,15 @@ using Segma.Api.Identity;
 using Segma.Modules.Directory.Infrastructure;
 using Segma.Modules.Engagement.Infrastructure;
 using Segma.SharedKernel;
-using Testcontainers.PostgreSql;
+using Testcontainers.MsSql;
 using Xunit;
 
 namespace Segma.IntegrationTests;
 
-/// <summary>Real PostgreSQL in Docker (standards §11: no EF InMemory).</summary>
+/// <summary>Real SQL Server in Docker (standards §11: no EF InMemory).</summary>
 public sealed class SegmaApiFactory : WebApplicationFactory<Program>, IAsyncLifetime
 {
-    private readonly PostgreSqlContainer _db = new PostgreSqlBuilder().WithImage("postgres:17-alpine").Build();
+    private readonly MsSqlContainer _db = new MsSqlBuilder().WithImage("mcr.microsoft.com/mssql/server:2022-latest").Build();
 
     public IEmailSender Email { get; } = Substitute.For<IEmailSender>();
 
@@ -53,7 +53,8 @@ public sealed class SegmaApiFactory : WebApplicationFactory<Program>, IAsyncLife
                      scope.ServiceProvider.GetRequiredService<AdminDbContext>(),
                  })
         {
-            await ctx.Database.ExecuteSqlRawAsync($"CREATE SCHEMA IF NOT EXISTS {ctx.Model.GetDefaultSchema()}");
+            var schema = ctx.Model.GetDefaultSchema();
+            await ctx.Database.ExecuteSqlRawAsync($"IF SCHEMA_ID(N'{schema}') IS NULL EXEC(N'CREATE SCHEMA [{schema}]')");
             await ctx.Database.GetService<IRelationalDatabaseCreator>().CreateTablesAsync();
         }
     }

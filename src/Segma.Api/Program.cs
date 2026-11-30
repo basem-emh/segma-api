@@ -43,7 +43,7 @@ builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 // ── Admin identity (internal team only) ──────────────────────────────────────
 builder.Services.AddDbContext<AdminDbContext>(o => o
-    .UseNpgsql(config.GetConnectionString("Segma"), npg => npg.MigrationsHistoryTable("__ef_migrations", AdminDbContext.Schema))
+    .UseSqlServer(config.GetConnectionString("Segma"), sql => sql.MigrationsHistoryTable("__ef_migrations", AdminDbContext.Schema))
     .UseSnakeCaseNamingConvention());
 builder.Services.AddOptions<AdminSeedOptions>().Bind(config.GetSection(AdminSeedOptions.Section));
 builder.Services.AddSingleton<AdminSeeder>();
@@ -102,7 +102,7 @@ builder.Services.Configure<ForwardedHeadersOptions>(o =>
 });
 
 builder.Services.AddHealthChecks()
-    .AddNpgSql(config.GetConnectionString("Segma")!, name: "postgres", tags: ["ready"]);
+    .AddSqlServer(config.GetConnectionString("Segma")!, name: "sqlserver", tags: ["ready"]);
 
 builder.Services.AddOpenApi();
 

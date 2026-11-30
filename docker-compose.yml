@@ -1,19 +1,20 @@
-# Local development: PostgreSQL + Mailpit (catches all emails at http://localhost:8025)
+# Local development: SQL Server + Mailpit (catches all emails at http://localhost:8025)
+# The database "segma" is created by `dotnet ef database update` (README).
 services:
-  postgres:
-    image: postgres:17-alpine
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
     environment:
-      POSTGRES_DB: segma
-      POSTGRES_USER: segma
-      POSTGRES_PASSWORD: segma_dev
-    ports: ["5432:5432"]
-    volumes: [segma-pg:/var/lib/postgresql/data]
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: Segma_dev_123!
+    ports: ["1433:1433"]
+    volumes: [segma-sql:/var/opt/mssql]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U segma"]
-      interval: 5s
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
       retries: 10
   mailpit:
     image: axllent/mailpit:latest
     ports: ["1025:1025", "8025:8025"]
 volumes:
-  segma-pg:
+  segma-sql:

@@ -13,7 +13,7 @@ public static class EngagementModule
     public static IServiceCollection AddEngagementModule(this IServiceCollection services, IConfiguration config)
     {
         services.AddDbContext<EngagementDbContext>((sp, o) => o
-            .UseNpgsql(config.GetConnectionString("Segma"), npg => npg.MigrationsHistoryTable("__ef_migrations", EngagementDbContext.Schema))
+            .UseSqlServer(config.GetConnectionString("Segma"), sql => sql.MigrationsHistoryTable("__ef_migrations", EngagementDbContext.Schema))
             .UseSnakeCaseNamingConvention()
             .AddInterceptors(sp.GetRequiredService<AuditInterceptor>()));
 

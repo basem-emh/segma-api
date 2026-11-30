@@ -6,7 +6,7 @@ Modular monolith + Clean Architecture, following the team's engineering standard
 ## Run locally (≈10 minutes)
 
 ```bash
-docker compose up -d                        # PostgreSQL :5432 + Mailpit (emails) http://localhost:8025
+docker compose up -d                        # SQL Server :1433 + Mailpit (emails) http://localhost:8025
 dotnet tool install -g dotnet-ef            # once
 dotnet restore Segma.slnx
 
@@ -53,7 +53,7 @@ dotnet run --project src/Segma.Api          # http://localhost:5080 — API docs
 ## Tests
 
 ```bash
-dotnet test Segma.slnx    # unit + architecture + integration (integration needs Docker: Testcontainers PostgreSQL)
+dotnet test Segma.slnx    # unit + architecture + integration (integration needs Docker: Testcontainers SQL Server)
 ```
 
 ## Production deploy notes

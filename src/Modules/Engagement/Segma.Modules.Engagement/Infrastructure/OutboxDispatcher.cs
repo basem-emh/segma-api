@@ -11,7 +11,7 @@ namespace Segma.Modules.Engagement.Infrastructure;
 
 /// <summary>
 /// Sends outbox messages outside the request (standards §4: heavy work in background).
-/// Safe with several API instances: rows are claimed with FOR UPDATE SKIP LOCKED.
+/// Safe with several API instances: rows are claimed with UPDLOCK + READPAST (SQL Server's SKIP LOCKED).
 /// </summary>
 internal sealed partial class OutboxDispatcher(IServiceScopeFactory scopes, TimeProvider time, ILogger<OutboxDispatcher> logger)
     : BackgroundService
@@ -39,11 +39,9 @@ internal sealed partial class OutboxDispatcher(IServiceScopeFactory scopes, Time
         await using var tx = await db.Database.BeginTransactionAsync(ct);
         var batch = await db.OutboxMessages
             .FromSql($"""
-                SELECT * FROM engagement.outbox_messages
+                SELECT TOP (20) * FROM engagement.outbox_messages WITH (UPDLOCK, READPAST, ROWLOCK)
                 WHERE processed_at IS NULL AND attempts < {options.OutboxMaxAttempts}
                 ORDER BY occurred_at
-                LIMIT 20
-                FOR UPDATE SKIP LOCKED
                 """)
             .ToListAsync(ct);
 
