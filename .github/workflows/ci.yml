@@ -1,0 +1,19 @@
+name: segma-api CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    env:
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: "10.0.x" }
+      - run: dotnet restore Segma.slnx
+      - run: dotnet build Segma.slnx --no-restore -c Release
+      - run: dotnet test Segma.slnx --no-build -c Release   # integration tests use Testcontainers (Docker is available on ubuntu runners)
+      - name: Vulnerable packages
+        run: dotnet list Segma.slnx package --vulnerable --include-transitive | tee vuln.txt && ! grep -q "has the following vulnerable packages" vuln.txt

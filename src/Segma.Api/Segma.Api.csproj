@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <UserSecretsId>segma-api</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Scalar.AspNetCore" />
+    <PackageReference Include="Serilog.AspNetCore" />
+    <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="AspNetCore.HealthChecks.NpgSql" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Segma.SharedKernel\Segma.SharedKernel.csproj" />
+    <ProjectReference Include="..\Segma.Common.Infrastructure\Segma.Common.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Directory\Segma.Modules.Directory\Segma.Modules.Directory.csproj" />
+    <ProjectReference Include="..\Modules\Engagement\Segma.Modules.Engagement\Segma.Modules.Engagement.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Segma.IntegrationTests" />
+  </ItemGroup>
+</Project>

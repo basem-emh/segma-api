@@ -1,0 +1,19 @@
+# Local development: PostgreSQL + Mailpit (catches all emails at http://localhost:8025)
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: segma
+      POSTGRES_USER: segma
+      POSTGRES_PASSWORD: segma_dev
+    ports: ["5432:5432"]
+    volumes: [segma-pg:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U segma"]
+      interval: 5s
+      retries: 10
+  mailpit:
+    image: axllent/mailpit:latest
+    ports: ["1025:1025", "8025:8025"]
+volumes:
+  segma-pg:

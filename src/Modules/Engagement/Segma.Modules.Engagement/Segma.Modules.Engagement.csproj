@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="EFCore.NamingConventions" />
+    <PackageReference Include="FluentValidation" />
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Segma.SharedKernel\Segma.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Segma.Common.Infrastructure\Segma.Common.Infrastructure.csproj" />
+    <!-- Only the Directory *contracts* are used (enforced by Segma.ArchitectureTests). -->
+    <ProjectReference Include="..\..\Directory\Segma.Modules.Directory\Segma.Modules.Directory.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Segma.UnitTests" />
+    <InternalsVisibleTo Include="Segma.IntegrationTests" />
+  </ItemGroup>
+</Project>

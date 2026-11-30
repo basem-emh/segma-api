@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Segma.Api/Segma.Api.csproj" />
+    <Project Path="src/Segma.SharedKernel/Segma.SharedKernel.csproj" />
+    <Project Path="src/Segma.Common.Infrastructure/Segma.Common.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/">
+    <Project Path="src/Modules/Directory/Segma.Modules.Directory/Segma.Modules.Directory.csproj" />
+    <Project Path="src/Modules/Engagement/Segma.Modules.Engagement/Segma.Modules.Engagement.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Segma.UnitTests/Segma.UnitTests.csproj" />
+    <Project Path="tests/Segma.IntegrationTests/Segma.IntegrationTests.csproj" />
+    <Project Path="tests/Segma.ArchitectureTests/Segma.ArchitectureTests.csproj" />
+  </Folder>
+</Solution>
